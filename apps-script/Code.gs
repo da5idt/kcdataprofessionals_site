@@ -15,7 +15,7 @@
  *      (KCDD_EMAILS) copied so KCDD can invoice them, and updates the row's
  *      Status.
  * Speaker proposals copy the KCDP organizers only.
- * Newsletter readers (the short form in front of each Data Profession Weekly
+ * Newsletter readers (the optional form below each Data Profession Weekly
  * issue: name, email, company, title) are only saved to the "Newsletter readers" tab: no email, no Slack.
  *
  * Setup and deployment: docs/forms.md in the website repository.

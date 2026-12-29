@@ -6,9 +6,13 @@ Each weekly issue is one file in `_newsletter/`, named by its Monday date (`_new
 
 Issues are drafted by a scheduled Claude task each Monday, which opens a pull request. The issue goes live when the PR is merged.
 
-## Reader form
+## Open to everyone
 
-Each issue sits behind a short form asking for first name, last name, email, company and title. It posts to the forms endpoint in `_config.yml` (see [forms.md](forms.md)), which saves a row to the `Newsletter readers` tab. A checkbox (ticked by default) asks whether they want meetup invitations; the `Meetup invites` column records Yes or No, so only email the Yes rows. A second checkbox (unticked by default, so readers must actively agree) records in `Share with sponsors` whether their details may go to KCDP sponsors; share only the Yes rows. Once a reader fills it in, their browser remembers them and every issue opens. This is a soft gate: GitHub Pages is static, so the issue is still in the page source and visitors without JavaScript see it directly. If the endpoint fails or takes more than 5 seconds, the issue opens anyway so readers are never locked out; only a blank field or an invalid email sends them back to fix it. Story links that aren't http or https are shown as plain text.
+Every issue is readable by anyone, with nothing to fill in first, so that search engines and AI assistants can read and cite it. `_includes/seo.html` adds `Article` structured data to each issue from its front matter.
+
+## Optional sign-up form
+
+Below the stories, each issue has an optional form asking for first name, last name, email, company and title. It posts to the forms endpoint in `_config.yml` (see [forms.md](forms.md)), which saves a row to the `Newsletter readers` tab. A checkbox (ticked by default) asks whether they want meetup invitations; the `Meetup invites` column records Yes or No, so only email the Yes rows. A second checkbox (unticked by default, so readers must actively agree) records in `Share with sponsors` whether their details may go to KCDP sponsors; share only the Yes rows. Once someone sends it, their browser remembers and the form no longer shows. Story links that aren't http or https are shown as plain text.
 
 After changing `apps-script/Code.gs`, redeploy the web app (Deploy > Manage deployments > edit > New version) so the live endpoint accepts the `newsletter` form.
 
