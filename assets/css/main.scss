@@ -1209,8 +1209,10 @@ a:hover { color: var(--navy-900); text-decoration-thickness: 2px; }
   color: var(--navy-500);
 }
 
-/* Soft gate: shown only with JavaScript, until the reader has filled it in once. */
-.nl-gate { display: none; max-width: 40rem; margin-top: 0; }
-.js:not(.nl-unlocked) .nl-gate { display: block; }
-.js:not(.nl-unlocked) [data-nl-gated] { display: none; }
+/* Optional sign-up below the stories; hidden once the reader has sent it. */
+.nl-signup { display: none; max-width: 40rem; }
+.js:not(.nl-signed-up) .nl-signup { display: block; }
+.nl-signup.is-sent .form__row,
+.nl-signup.is-sent .field,
+.nl-signup.is-sent .choice { display: none; }
 .nl-talk .eyebrow { font-size: 0.8125rem; }

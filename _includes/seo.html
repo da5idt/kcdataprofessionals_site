@@ -121,20 +121,31 @@
   <link rel="next" href="{{ paginator.next_page_path | absolute_url }}">
 {% endif %}
 
+{%- capture org_ld -%}
+{"@type": "Organization", "@id": {{ '/#organization' | absolute_url | jsonify }}, "name": {{ site.title | jsonify }}, "url": {{ '/' | absolute_url | jsonify }}, "logo": {{ site.logo | absolute_url | jsonify }}, "sameAs": {{ site.footer.links | map: "url" | jsonify }}}
+{%- endcapture -%}
 <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    {% if site.social.type == "Organization" %}
-      "@type": "Organization",
-      "url": {{ '/' | absolute_url | jsonify }}{% if site.og_image %},
-      "logo": {{ site_og_image | jsonify }}{% endif %}
-    {% else %}
-      "@type": "Person",
-      "name": {{ site.social.name | default: site.name | jsonify }},
-      "url": {{ '/' | absolute_url |jsonify }}{% if site.social.links %},
-      "sameAs": {{ site.social.links | jsonify }}{% endif %}
-    {% endif %}
-  }
+{%- if page.collection == "newsletter" -%}
+{%- capture article_ld -%}
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.intro | default: site.description | jsonify }},
+  "datePublished": {{ page.date | date: "%Y-%m-%d" | jsonify }},
+  "url": {{ canonical_url | jsonify }},
+  "mainEntityOfPage": {{ canonical_url | jsonify }},
+  "isAccessibleForFree": true,
+  "isPartOf": {"@type": "Periodical", "name": "Data Profession Weekly", "url": {{ '/newsletter/' | absolute_url | jsonify }}},
+  "articleSection": {{ page.sections | map: "name" | jsonify }},
+  "author": {{ org_ld }},
+  "publisher": {{ org_ld }}
+}
+{%- endcapture -%}
+{{ article_ld | replace: "</", "<\/" }}
+{%- else -%}
+{"@context": "https://schema.org", "@graph": [{{ org_ld }}]}
+{%- endif -%}
 </script>
 
 {% if site.google_site_verification %}
