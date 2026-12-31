@@ -5,11 +5,12 @@
 #
 #   python3 scripts/update_next_event.py --luma <url> --meetup <url>
 
-title: "Right-Sizing Your Analytics Architecture: From Laptop to Lakehouse"
+title: "CIO Panel: How Kansas City Tech Leaders See Data and AI"
 speaker: ""
-date: "Thursday, October 29"
-time: "5:30–7:00 PM CT"
+panelists: "David Tomlinson (Scoular), Joel Burke (DH Pace Company), Scott Morris (NAIC), and Thurston Smith, PhD (Swope Health)"
+date: "Wednesday, January 13"
+time: "5:30–7:30 PM CT"
 venue: "KC Digital Drive, Kansas City, MO"
-luma_url: "https://luma.com/5ewqdrqw"
-meetup_url: "https://www.meetup.com/kcdataprofessionals/events/316723338"
-starts_at: "2026-10-29T17:30:00-05:00"
+luma_url: "https://luma.com/7lmjhphm"
+meetup_url: "https://www.meetup.com/kcdataprofessionals/events/317899285/"
+starts_at: "2027-01-13T17:30:00-06:00"

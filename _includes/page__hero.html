@@ -36,6 +36,7 @@
 
       <h2 class="event-card__title" id="event-title">{{ event.title }}</h2>
       {% if event.speaker != "" %}<p class="event-card__speaker">Presented by {{ event.speaker }}</p>{% endif %}
+      {% if event.panelists %}<p class="event-card__speaker">Panelists: {{ event.panelists }}</p>{% endif %}
 
       <dl class="event-card__meta">
         <div><dt>Date</dt><dd>{{ event.date }}</dd></div>
